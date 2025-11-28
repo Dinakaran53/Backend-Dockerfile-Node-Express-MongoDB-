@@ -1,0 +1,23 @@
+backend/Dockerfile
+
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies
+COPY package*.json ./
+RUN npm install
+
+# Copy source code
+COPY . .
+
+# Expose backend port
+EXPOSE 3000
+
+# Set environment variables if needed (override in docker-compose)
+ENV NODE_ENV=production
+
+# Start server
+# Change "npm start" if your backend uses a different command
+CMD ["npm", "start"]
+
